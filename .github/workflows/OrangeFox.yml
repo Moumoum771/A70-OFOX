@@ -48,10 +48,10 @@ on:
         description: "JDK version (17 for Android 14, 11 for 12.1/11)"
         required: true
         default: "11"
-      PRE_BUILD_CMD:
+            PRE_BUILD_CMD:
         description: "Optional command before build (runs in source root)"
         required: false
-        default: ""
+        default: "rm -rf bootable/recovery && git clone --depth=1 -b android-12.1 https://github.com/Moumoum771/twrp bootable/recovery"
       RELEASE:
         description: "Upload to GitHub Releases (if false, upload as artifact only)"
         required: true
@@ -199,5 +199,5 @@ jobs:
         if: ${{ !inputs.RELEASE }}
         uses: actions/upload-artifact@v4
         with:
-          name: TWRP-${{ inputs.DEVICE_NAME }}-${{ inputs.MANIFEST_BRANCH }}
+          name: BBHxRecovery-${{ inputs.DEVICE_NAME }}-${{ inputs.MANIFEST_BRANCH }}
           path: release/*
