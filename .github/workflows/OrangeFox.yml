@@ -48,7 +48,7 @@ on:
         description: "JDK version (17 for Android 14, 11 for 12.1/11)"
         required: true
         default: "11"
-            PRE_BUILD_CMD:
+      PRE_BUILD_CMD:
         description: "Optional command before build (runs in source root)"
         required: false
         default: "rm -rf bootable/recovery && git clone --depth=1 -b android-12.1 https://github.com/Moumoum771/twrp bootable/recovery"
